@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Hub · SwiftSkiff 的项目档案馆</title>
+<meta name="description" content="SwiftSkiff 的项目档案馆：每个项目一份 Markdown，既给人看，也给 AI 读。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">PROJECT&nbsp;HUB</span>
+    <span class="brand-sub">/ SwiftSkiff</span>
+  </a>
+  <nav class="topnav">
+    <a id="repoLink" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <a href="#ai-read">给 AI 读</a>
+    <button id="themeBtn" class="icon-btn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">中原工学院 · 软件工程 · 数据软件开发方向</p>
+      <h1>把做过的事，<br>写成可以被复用的档案。</h1>
+      <p class="lead">
+        这里的每个项目都是一份 Markdown 文件，托管在 GitHub 上。
+        换一个 AI 平台、换一台电脑，只要给它仓库地址，它就能读懂我做过什么、怎么做的、卡在哪里。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">浏览项目</a>
+        <a class="btn ghost" id="profileLink" href="#" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+      </div>
+    </div>
+
+    <aside class="hero-card" id="ai-read">
+      <div class="hero-card-head">
+        <span class="dot"></span>
+        <span>AI 读取入口 · 纯文本，无登录</span>
+      </div>
+      <ul class="endpoint-list" id="endpointList"><!-- JS 填充 --></ul>
+      <p class="hero-card-foot">任何具备联网能力的 AI，读这三个地址即可获得完整上下文。</p>
+    </aside>
+  </section>
+
+  <section class="stats" id="stats" aria-label="档案统计"><!-- JS 填充 --></section>
+
+  <section class="projects" id="projects">
+    <div class="section-head">
+      <h2><span class="idx">01</span> 项目档案</h2>
+      <p class="section-note">按时间倒序 · 共 <span id="countAll">0</span> 项</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="tablist" aria-label="按标签筛选"></div>
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索项目或技术栈…" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="grid" id="grid"><!-- JS 填充 --></div>
+    <p class="empty" id="empty" hidden>没有匹配的项目，换个关键词试试。</p>
+  </section>
+
+  <section class="how">
+    <div class="section-head">
+      <h2><span class="idx">02</span> 这个档案怎么运转</h2>
+      <p class="section-note">一次写入，处处可读</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <span class="step">01</span>
+        <h3>一份 Markdown 就是一个项目</h3>
+        <p><code>projects/&lt;slug&gt;/README.md</code>：开头是结构化字段（技术栈、状态、链接），正文是背景、做法、难点与复盘。</p>
+      </li>
+      <li>
+        <span class="step">02</span>
+        <h3>一条命令生成索引</h3>
+        <p><code>python tools/build_index.py</code> 扫描所有项目，产出 <code>projects.json</code> 和页面用的数据文件，不需要数据库。</p>
+      </li>
+      <li>
+        <span class="step">03</span>
+        <h3>推送即上线</h3>
+        <p>Git 推送到 GitHub，Pages 自动发布。页面是纯静态的，任何 AI 抓取 raw 文件也无需解析前端。</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div>
+    <span class="brand-name">PROJECT&nbsp;HUB</span>
+    <span class="brand-sub">/ 以 Markdown 为唯一事实来源</span>
+  </div>
+  <div class="footer-links">
+    <a id="footReadme" href="#" target="_blank" rel="noopener">README</a>
+    <a id="footAgents" href="#" target="_blank" rel="noopener">AGENTS.md</a>
+    <a id="footJson" href="#" target="_blank" rel="noopener">projects.json</a>
+    <span id="buildStamp"></span>
+  </div>
+</footer>
+
+<!-- 项目详情抽屉 -->
+<div class="drawer-overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="项目详情">
+  <div class="drawer-bar">
+    <span class="drawer-kicker" id="drawerKicker">项目档案</span>
+    <div class="drawer-tools">
+      <button class="chip-btn" id="copyMdBtn" title="复制该项目的原始 Markdown 地址">复制 MD 地址</button>
+      <button class="icon-btn" id="closeDrawer" aria-label="关闭">✕</button>
+    </div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script src="assets/projects-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
