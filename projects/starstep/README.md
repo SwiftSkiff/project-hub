@@ -10,7 +10,7 @@ featured: true
 order: 1
 tags: [Web 全栈, Django, 教育科技]
 stack: [Python, Django, SQLite, PostgreSQL, Bootstrap, Render]
-summary: 面向小学语文、数学、英语、科学和编程的在线学习系统，覆盖学生、教师、业务管理员、超级管理员四类身份；学生端做练习与错题本，教师端管课程、题库、班级和作业，已在 Render 上长期在线。
+summary: 面向小学语文、数学、英语、科学和编程的在线学习系统，覆盖学生、教师、业务管理员、超级管理员四类身份；学生端做练习与错题本，教师端管课程、题库、班级和作业，已部署到 Render。
 links:
   - label: 在线体验
     url: https://star-step.onrender.com
